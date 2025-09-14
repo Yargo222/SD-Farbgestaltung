@@ -28,37 +28,46 @@ const Header: React.FC = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    const activeLinkStyle = {
-        color: 'var(--color-primary)',
-        textDecoration: 'underline',
-        textUnderlineOffset: '4px'
-    };
-
     return (
         <header className={`sticky top-0 z-50 transition-shadow duration-300 ${isScrolled ? 'shadow-z1 bg-[var(--surface-base)]/80 backdrop-blur-sm' : 'bg-[var(--surface-base)]'}`}>
-            <div className="container mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8">
-                <div className="flex items-center justify-between h-20">
-                    <Link to="/" className="flex items-center gap-2 flex-shrink-0" onClick={() => setIsOpen(false)}>
-                        <Logo className="h-8 w-auto" />
-                        <div className="font-semibold text-lg text-[var(--color-text)]">
-                            <span className="text-[var(--color-primary)]">Farbgestaltung</span> Doswald
-                        </div>
-                    </Link>
+            <div className="w-full pl-2 pr-2 sm:pl-4 sm:pr-4 lg:pl-6 lg:pr-6">
+                <div className="grid grid-cols-3 items-center h-20 max-w-[1400px] mx-auto">
+                    {/* Logo und Titel - mehr nach links */}
+                    <div className="flex items-center justify-start -ml-2 sm:-ml-4 lg:-ml-6">
+                        <Link to="/" className="flex items-center gap-3" onClick={() => setIsOpen(false)}>
+                            <Logo className="h-8 w-auto" />
+                            <div className="font-semibold text-lg text-[var(--color-text)]">
+                                <span className="text-[var(--color-primary)]">Farbgestaltung</span> Doswald
+                            </div>
+                        </Link>
+                    </div>
                     
-                    <nav className="hidden lg:flex items-center space-x-8">
-                        {navLinks.map((link) => (
-                            <NavLink 
-                                key={link.path} 
-                                to={link.path} 
-                                className="text-sm font-medium text-[var(--color-text-muted)] hover:text-[var(--color-primary)] transition-colors duration-200"
-                                style={({ isActive }) => isActive ? activeLinkStyle : {}}
-                            >
-                                {link.name}
-                            </NavLink>
-                        ))}
+                    {/* Navigation - zentriert */}
+                    <nav className="hidden lg:flex items-center justify-center relative z-50">
+                        <div className="flex items-center space-x-6">
+                            {navLinks.map((link) => (
+                                <NavLink 
+                                    key={link.path} 
+                                    to={link.path}
+                                    onClick={(e) => {
+                                        console.log('Clicked on:', link.name, 'Path:', link.path);
+                                    }}
+                                    className={({ isActive }) => 
+                                        `text-sm font-medium transition-colors duration-200 whitespace-nowrap cursor-pointer relative z-10 ${
+                                            isActive 
+                                                ? 'text-[var(--color-primary)] underline underline-offset-4' 
+                                                : 'text-[var(--color-text-muted)] hover:text-[var(--color-primary)]'
+                                        }`
+                                    }
+                                >
+                                    {link.name}
+                                </NavLink>
+                            ))}
+                        </div>
                     </nav>
 
-                    <div className="hidden lg:block">
+                    {/* Button - mehr nach rechts */}
+                    <div className="hidden lg:flex justify-end -mr-2 sm:-mr-4 lg:-mr-6">
                         <Button as="link" to="/kontakt" variant="primary" size="medium">Offerte anfragen</Button>
                     </div>
 
@@ -79,8 +88,13 @@ const Header: React.FC = () => {
                                 key={link.path} 
                                 to={link.path} 
                                 onClick={() => setIsOpen(false)}
-                                className="block px-3 py-3 rounded-md text-base font-medium text-[var(--color-text-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-primary-subtle)]"
-                                style={({ isActive }) => isActive ? { ...activeLinkStyle, background: 'var(--color-primary-subtle)' } : {}}
+                                className={({ isActive }) => 
+                                    `block px-3 py-3 rounded-md text-base font-medium transition-colors duration-200 ${
+                                        isActive 
+                                            ? 'text-[var(--color-primary)] bg-[var(--color-primary-subtle)] underline underline-offset-4' 
+                                            : 'text-[var(--color-text-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-primary-subtle)]'
+                                    }`
+                                }
                             >
                                 {link.name}
                             </NavLink>

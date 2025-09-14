@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../components/Button';
-import { socialLinks, PhoneIcon, MailIcon } from '../constants';
 
 const ContactPage: React.FC = () => {
     const [formData, setFormData] = useState({
@@ -89,23 +88,23 @@ const ContactPage: React.FC = () => {
                     </form>
                 </div>
 
-                {/* Contact Details Section */}
-                <div className="mt-24 pt-16 border-t border-[var(--color-border)] text-center">
-                     <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-                        <div>
-                            <h3 className="text-xl font-bold text-[var(--color-text)] mb-4">Adressen</h3>
-                             <div className="space-y-4 text-[var(--color-text-muted)]">
-                                <div>
-                                    <p className="font-semibold text-[var(--color-text)]">Anschriftsadresse</p>
-                                    <address className="not-italic">
+                {/* Contact Details Section - nur einzigartige Informationen */}
+                <div className="mt-24 pt-16 border-t border-[var(--color-border)]">
+                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-3xl mx-auto">
+                        <div className="text-center">
+                            <h3 className="text-xl font-bold text-[var(--color-text)] mb-4">Unsere Adressen</h3>
+                             <div className="space-y-6 text-[var(--color-text-muted)]">
+                                <div className="bg-[var(--surface-base)] p-6 rounded-[var(--r-md)] shadow-z1">
+                                    <p className="font-semibold text-[var(--color-text)] mb-2">Anschriftsadresse</p>
+                                    <address className="not-italic text-sm">
                                         SD Farbgestaltung Doswald<br />
                                         Blumenaustrasse 34<br />
                                         8645 Jona
                                     </address>
                                 </div>
-                                <div>
-                                    <p className="font-semibold text-[var(--color-text)]">Lieferantenadresse</p>
-                                    <address className="not-italic">
+                                <div className="bg-[var(--surface-base)] p-6 rounded-[var(--r-md)] shadow-z1">
+                                    <p className="font-semibold text-[var(--color-text)] mb-2">Lieferantenadresse</p>
+                                    <address className="not-italic text-sm">
                                         Burgerrietstrasse 18<br />
                                         8730 Uznach, CH-Schweiz
                                     </address>
@@ -113,29 +112,30 @@ const ContactPage: React.FC = () => {
                             </div>
                         </div>
 
-                         <div>
-                            <h3 className="text-xl font-bold text-[var(--color-text)] mb-4">Direktkontakt</h3>
-                             <div className="space-y-3 text-[var(--color-text-muted)]">
-                                <p><a href="tel:+41762122696" className="hover:text-[var(--color-primary)] flex items-center justify-center gap-2"><PhoneIcon className="w-5 h-5"/><span>076 212 26 96</span></a></p>
-                                <p><a href="mailto:info@farbgestaltung-doswald.ch" className="hover:text-[var(--color-primary)] flex items-center justify-center gap-2"><MailIcon className="w-5 h-5"/><span>info@farbgestaltung-doswald.ch</span></a></p>
+                        <div className="text-center">
+                             <h3 className="text-xl font-bold text-[var(--color-text)] mb-4">Arbeitszeiten</h3>
+                            <div className="bg-[var(--surface-base)] p-6 rounded-[var(--r-md)] shadow-z1">
+                                <ul className="text-[var(--color-text-muted)] space-y-3 text-sm">
+                                    <li className="flex justify-between">
+                                        <span>Montag – Freitag:</span> 
+                                        <strong className="text-[var(--color-text)]">08:00 – 18:00</strong>
+                                    </li>
+                                    <li className="flex justify-between">
+                                        <span>Samstag:</span> 
+                                        <strong className="text-[var(--color-text)]">nach Absprache</strong>
+                                    </li>
+                                    <li className="flex justify-between">
+                                        <span>Sonntag:</span> 
+                                        <strong className="text-[var(--color-text)]">geschlossen</strong>
+                                    </li>
+                                </ul>
+                                <div className="mt-4 pt-4 border-t border-[var(--color-border)]">
+                                    <p className="text-xs text-[var(--color-text-muted)]">
+                                        Für Notfälle sind wir auch außerhalb der Geschäftszeiten erreichbar.
+                                    </p>
+                                </div>
                             </div>
                         </div>
-
-                        <div>
-                             <h3 className="text-xl font-bold text-[var(--color-text)] mb-4">Arbeitszeiten</h3>
-                            <ul className="text-[var(--color-text-muted)] space-y-2">
-                                <li><span>Montag – Freitag:</span> <strong>08:00 – 18:00</strong></li>
-                                <li><span>Samstag:</span> <strong>nach Absprache</strong></li>
-                                <li><span>Sonntag:</span> <strong>geschlossen</strong></li>
-                            </ul>
-                        </div>
-                    </div>
-                     <div className="mt-16 flex justify-center space-x-4">
-                        {socialLinks.map(({ Icon, href, name }) => (
-                            <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name} className="p-3 rounded-full bg-[var(--surface-base)] text-[var(--color-text-muted)] hover:bg-[var(--color-primary)] hover:text-white transition-colors">
-                                <Icon className="w-6 h-6" />
-                            </a>
-                        ))}
                     </div>
                 </div>
             </div>

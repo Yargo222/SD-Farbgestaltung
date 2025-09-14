@@ -62,33 +62,11 @@ export const StarIcon: React.FC<{ className?: string }> = ({ className }) => (
 
 export const Logo: React.FC<{ className?: string }> = ({ className }) => {
     return (
-        <svg
+        <img
+            src="/assets/Doswald_Logo_icon_schwarz.png"
+            alt="SD Farbgestaltung Logo"
             className={className}
-            viewBox="0 0 200 150"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-label="SD Farbgestaltung Logo"
-        >
-            <text 
-                x="65" 
-                y="125" 
-                fontFamily="Georgia, Times, serif" 
-                fontSize="150" 
-                fontWeight="bold"
-                fill="var(--color-text-muted)"
-            >
-                D
-            </text>
-            <text 
-                x="5" 
-                y="120" 
-                fontFamily="Georgia, Times, serif" 
-                fontSize="150" 
-                fontWeight="bold" 
-                fill="var(--color-text)"
-            >
-                S
-            </text>
-        </svg>
+        />
     );
 };
 

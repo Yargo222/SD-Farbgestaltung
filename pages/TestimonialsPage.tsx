@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { StarIcon } from '../constants';
+import Button from '../components/Button';
 
 const StarRating: React.FC<{ rating: number }> = ({ rating }) => {
     return (
@@ -67,6 +68,36 @@ const TestimonialsPage: React.FC = () => {
                     {placeholderTestimonials.map((testimonial, index) => (
                         <TestimonialCard key={index} {...testimonial} />
                     ))}
+                </div>
+
+                {/* Google Reviews Call-to-Action */}
+                <div className="mt-16 text-center">
+                    <div className="bg-[var(--surface-base)] p-8 rounded-[var(--r-lg)] shadow-z1 max-w-2xl mx-auto">
+                        <h3 className="text-2xl font-bold text-[var(--color-text)] mb-4">
+                            Mehr echte Bewertungen auf Google
+                        </h3>
+                        <p className="text-[var(--color-text-muted)] mb-6">
+                            Lesen Sie weitere authentische Kundenbewertungen und teilen Sie Ihre eigene Erfahrung mit uns auf Google Maps.
+                        </p>
+                        <Button 
+                            as="a" 
+                            href="https://www.google.com/maps/place/SD+Farbgestaltung+Doswald/@47.2234163,8.84171,17z/data=!4m8!3m7!1s0x4b307f9cbd72fbbf:0x427a6ea8bedd1c08!8m2!3d47.2234163!4d8.84171!9m1!1b1!16s%2Fg%2F11lty0swnt?entry=ttu&g_ep=EgoyMDI1MDkxMC4wIKXMDSoASAFQAw%3D%3D"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            variant="primary"
+                            size="large"
+                        >
+                            Google-Bewertungen ansehen
+                        </Button>
+                        <div className="mt-4 flex items-center justify-center gap-2 text-yellow-400">
+                            {[...Array(5)].map((_, i) => (
+                                <StarIcon key={i} className="w-5 h-5" />
+                            ))}
+                            <span className="ml-2 text-[var(--color-text-muted)] text-sm">
+                                Bewerten Sie uns auf Google
+                            </span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
